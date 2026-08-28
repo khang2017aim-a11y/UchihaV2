@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aimlock Stemp Premium - Red Edition</title>
+    <style>
+        /* Giao diện nền tối phong cách Red Gaming */
+        body { background: #0a0505; font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        
+        /* Khung Menu với viền LED đỏ phát sáng */
+        .menu { background: linear-gradient(145deg, #140b0b, #221111); border: 2px solid #ff0033; border-radius: 16px; width: 350px; padding: 20px; box-shadow: 0 0 25px rgba(255, 0, 51, 0.25); }
+        
+        /* Tiêu đề chính màu đỏ Neon */
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; color: #ff0033; }
+        .title { font-size: 22px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 0 10px rgba(255,0,51,0.6); }
+        
+        /* Nút 3 gạch màu đỏ */
+        .btn-3g { cursor: pointer; display: flex; flex-direction: column; gap: 4px; width: 22px; }
+        .btn-3g span { display: block; height: 2px; background: #ff0033; box-shadow: 0 0 5px #ff0033; }
+        
+        /* Tiêu đề phân vùng màu đỏ sậm */
+        .sec-title { color: #ff3355; font-size: 13px; font-weight: bold; text-transform: uppercase; margin: 15px 0 8px 0; border-left: 3px solid #ff0033; padding-left: 6px; }
+        
+        /* Các hàng tính năng */
+        .row { display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.03); padding: 10px 15px; border-radius: 8px; margin-bottom: 8px; color: #f3f4f6; font-size: 14px; border: 1px solid rgba(255, 0, 51, 0.05); }
+        
+        /* Công tắc Switch màu đỏ khi bật */
+        .switch { position: relative; width: 44px; height: 22px; cursor: pointer; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #374151; border-radius: 22px; transition: .3s; }
+        .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: .3s; }
+        input:checked + .slider { background: #ff0033; box-shadow: 0 0 10px rgba(255, 0, 51, 0.5); }
+        input:checked + .slider:before { transform: translateX(22px); background: #0a0505; }
+        
+        /* Vùng kéo DPI màu đỏ */
+        .range-box { background: rgba(255, 255, 255, 0.03); padding: 12px 15px; border-radius: 8px; color: #f3f4f6; font-size: 14px; margin-bottom: 8px; border: 1px solid rgba(255, 0, 51, 0.05); }
+        .range-val { color: #ff0033; font-weight: bold; }
+        .range { -webkit-appearance: none; width: 100%; height: 5px; background: #374151; border-radius: 5px; outline: none; margin-top: 8px; }
+        .range::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #ff0033; cursor: pointer; box-shadow: 0 0 8px #ff0033; }
+        
+        /* Nút Chọn tệp viền đứt màu đỏ */
+        .file-label { background: #1a0d0d; border: 1px dashed #ff0033; padding: 10px; display: block; text-align: center; border-radius: 8px; cursor: pointer; color: #ff3355; font-size: 13px; font-weight: bold; transition: 0.2s; margin-bottom: 8px; }
+        .file-label:hover { background: rgba(255, 0, 51, 0.1); }
+        
+        /* Nút Mở game màu đỏ cháy rực */
+        .btn-game { display: block; width: 100%; padding: 12px; margin-top: 5px; background: transparent; border: 1px solid #ff0033; color: #ff0033; border-radius: 8px; font-weight: bold; cursor: pointer; text-transform: uppercase; font-size: 13px; transition: 0.2s; box-shadow: 0 0 8px rgba(255, 0, 51, 0.2); }
+        .btn-game:hover { background: #ff0033; color: #ffffff; box-shadow: 0 0 15px rgba(255, 0, 51, 0.6); }
+        
+        /* Modal thông tin Admin đồng bộ đỏ */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); z-index: 99; justify-content: center; align-items: center; }
+        .modal-box { background: #140b0b; border: 2px solid #ff3355; border-radius: 12px; padding: 20px; width: 280px; text-align: center; color: #fff; box-shadow: 0 0 20px rgba(255, 51, 85, 0.3); }
+        .modal-name { color: #ff3355; font-size: 18px; font-weight: bold; margin-bottom: 10px; text-shadow: 0 0 5px rgba(255,51,85,0.5); }
+        .modal-close { background: transparent; border: 1px solid #ff3355; color: #ff3355; padding: 6px 16px; border-radius: 6px; cursor: pointer; margin-top: 15px; font-weight: bold; transition: 0.2s; }
+        .modal-close:hover { background: #ff3355; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div class="menu">
+        <div class="header">
+            <div class="title">Aimlock Stemp</div>
+            <div class="btn-3g" onclick="toggleModal(true)"><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="sec-title">Chức năng chính</div>
+        <div class="row"><span>Aimlock Stemp (Master)</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+        <div class="row"><span>Bám đầu (Aimbot Head)</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+
+        <div class="sec-title">Tối ưu hóa tâm</div>
+        <div class="row"><span>Nhẹ tâm</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+        <div class="row"><span>Nhạy tâm</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+
+        <div class="sec-title">Sửa lỗi & Thao tác</div>
+        <div class="row"><span>Fix rung tâm</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+        <div class="row"><span>Fix lố tâm (Overlock)</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+
+        <div class="sec-title">Hệ thống</div>
+        <div class="range-box">
+            <div style="display:flex; justify-content:space-between;"><span>Chỉnh DPI</span><span class="range-val" id="v">50</span></div>
+            <input type="range" min="0" max="100" value="50" class="range" oninput="v.textContent=this.value">
+        </div>
+
+        <div class="sec-title">Cấu hình</div>
+        <label class="file-label">
+            <span id="fileName">chọn tệp</span>
+            <input type="file" style="display:none;" onchange="document.getElementById('fileName').textContent='✔️ '+this.files.name">
+        </label>
+
+        <div class="sec-title">Khởi động Game</div>
+        <button class="btn-game" onclick="launchFFMax()">mở game</button>
+    </div>
+
+    <!-- MODAL HIỂN THỊ THÔNG TIN -->
+    <div class="modal" id="md" onclick="if(event.target==this) toggleModal(false)">
+        <div class="modal-box">
+            <div class="modal-name">ADMIN KHANG.BLUA53</div>
+            <p style="margin: 5px 0;">Zalo 0971637849</p>
+            <p style="margin: 5px 0; color: #9ca3af; font-size: 13px;">menu no key free</p>
+            <button class="modal-close" onclick="toggleModal(false)">ĐÓNG</button>
+        </div>
+    </div>
+
+    <script>
+        const toggleModal = (show) => document.getElementById('md').style.display = show ? 'flex' : 'none';
+        
+        function launchFF() {
+            window.location.href = "freefire://";
+        }
+    </script>
+</body>
+</html>
