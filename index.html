@@ -84,11 +84,11 @@
         <div class="sec-title">Cấu hình</div>
         <label class="file-label">
             <span id="fileName">chọn tệp</span>
-            <input type="file" style="display:none;" onchange="document.getElementById('fileName').textContent='✔️ '+this.files.name">
+            <input type="file" style="display:none;" onchange="document.getElementById('fileName').textContent=' '+this.files.name">
         </label>
 
-        <div class="sec-title">Khởi động Game</div>
-        <button class="btn-game" onclick="launchFFMax()">mở game</button>
+        <div class="sec-title">Kích hoạt menu</div>
+        <button class="btn-game" onclick="launchFF()">kích hoạt</button>
     </div>
 
     <!-- MODAL HIỂN THỊ THÔNG TIN -->
@@ -105,7 +105,7 @@
         const toggleModal = (show) => document.getElementById('md').style.display = show ? 'flex' : 'none';
         
         function launchFF() {
-            window.location.href = "freefire://";
+            window.location.href = "com.dts.freefireth";
         }
     </script>
 </body>
